@@ -65,8 +65,9 @@ services that do the heavy lifting. One call gets you both:
 git clone https://github.com/ruvnet/RuVector
 cd RuVector
 cargo build --release -p mcp-brain-server --features local --bin mcp-brain-server-local
+cargo build --release -p mcp-brain-server --features local --bin ruvllm-embedder
 ./target/release/mcp-brain-server-local &          # the "brain"
-ruvultra-embedder &                                 # the embedder
+./target/release/ruvllm-embedder &                  # the embedder
 ```
 
 Both listen only on your own machine (`127.0.0.1`). Nothing talks to
@@ -242,7 +243,7 @@ isn't answering. Run `curl http://127.0.0.1:9876/health`. Writes you
 make while offline queue up and retry every 30 seconds.
 
 **Search results look semantically random.** You're probably on the
-fallback 16-dim stub embedder. Start `ruvultra-embedder` on `:9877`
+fallback 16-dim stub embedder. Start `ruvllm-embedder` on `:9877`
 *before* the brain, then wipe `.brain-data/` — a vector index can't
 mix dimensions.
 
